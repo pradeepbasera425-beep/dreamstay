@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Stay - Book Resorts at Just ₹1</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f9ff;
+            color: #333;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #ffd700;
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #ffd700, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3') center/cover;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .tagline {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        /* Resorts Section */
+        .resorts {
+            padding: 4rem 5%;
+            background: #f0f9ff;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .resorts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .resort-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .resort-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .resort-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .resort-content {
+            padding: 1.5rem;
+        }
+
+        .resort-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .resort-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e3c72;
+        }
+
+        .rating {
+            background: #4caf50;
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .resort-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .resort-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature {
+            background: #e3f2fd;
+            color: #1e3c72;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .resort-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .price-original {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 1.2rem;
+        }
+
+        .price-discount {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #e53935;
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .book-btn:hover {
+            background: linear-gradient(135deg, #2a5298, #3a62a8);
+            transform: scale(1.05);
+        }
+
+        /* Payment Section */
+        .payment {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .payment-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .payment-info h2 {
+            font-size: 2.2rem;
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-info p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .payment-method {
+            background: #f0f9ff;
+            padding: 1.2rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border: 2px solid #e1f0fa;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .payment-method.active {
+            border-color: #1e3c72;
+            background: #e1f0fa;
+        }
+
+        .secure-payment {
+            background: #f0f9ff;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .secure-payment h3 {
+            color: #1e3c72;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .payment-form {
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .form-group-full {
+            grid-column: 1 / -1;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #1e3c72;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+        }
+
+        .pay-btn {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .pay-btn:hover {
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .deal-highlight {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.2);
+        }
+
+        .deal-highlight h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .deal-highlight p {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a192f;
+            color: white;
+            padding: 3rem 5%;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #ffd700;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: #ffd700;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2.5rem;
+            margin-top: 2.5rem;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-container {
+                gap: 2rem;
+            }
+
+            .resorts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-hotel"></i>
+                <div class="logo-text">Dream Stay</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#"><i class="fas fa-umbrella-beach"></i> Resorts</a></li>
+                    <li><a href="#"><i class="fas fa-percent"></i> Deals</a></li>
+                    <li><a href="#"><i class="fas fa-credit-card"></i> Payment</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Book Luxury Resorts at Just ₹1</h1>
+            <p>Experience dream vacations at unbeatable prices</p>
+            <div class="tagline">
+                <i class="fas fa-crown"></i> Limited Time Offer - Book Now!
+            </div>
+        </div>
+    </section>
+
+    <!-- Resorts Section -->
+    <section class="resorts">
+        <div class="section-title">
+            <h2>Featured Luxury Resorts</h2>
+            <p>Book at just ₹1 and save up to 95%</p>
+        </div>
+        <div class="resorts-grid">
+            <!-- Resort 1 -->
+            <div class="resort-card">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=250&q=80" alt="Grand Palace Resort" class="resort-image">
+                <div class="resort-content">
+                    <div class="resort-header">
+                        <h3 class="resort-name">Grand Palace Luxury Resort</h3>
+                        <div class="rating">4.8 ★</div>
+                    </div>
+                    <div class="resort-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Goa, India</span>
+                    </div>
+                    <div class="resort-features">
+                        <div class="feature">Swimming Pool</div>
+                        <div class="feature">Spa</div>
+                        <div class="feature">Beach Front</div>
+                        <div class="feature">Free WiFi</div>
+                    </div>
+                    <div class="resort-price">
+                        <div>
+                            <div class="price-original">₹15,000</div>
+                            <div class="price-discount">₹1</div>
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resort 2 -->
+            <div class="resort-card">
+                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=250&q=80" alt="Ocean View Resort" class="resort-image">
+                <div class="resort-content">
+                    <div class="resort-header">
+                        <h3 class="resort-name">Ocean View Beach Resort</h3>
+                        <div class="rating">4.9 ★</div>
+                    </div>
+                    <div class="resort-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Kerala, India</span>
+                    </div>
+                    <div class="resort-features">
+                        <div class="feature">Private Beach</div>
+                        <div class="feature">Infinity Pool</div>
+                        <div class="feature">Ayurveda Spa</div>
+                        <div class="feature">Water Sports</div>
+                    </div>
+                    <div class="resort-price">
+                        <div>
+                            <div class="price-original">₹12,500</div>
+                            <div class="price-discount">₹1</div>
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resort 3 -->
+            <div class="resort-card">
+                <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=250&q=80" alt="Mountain Retreat" class="resort-image">
+                <div class="resort-content">
+                    <div class="resort-header">
+                        <h3 class="resort-name">Himalayan Mountain Retreat</h3>
+                        <div class="rating">4.7 ★</div>
+                    </div>
+                    <div class="resort-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Manali, India</span>
+                    </div>
+                    <div class="resort-features">
+                        <div class="feature">Mountain View</div>
+                        <div class="feature">Fireplace</div>
+                        <div class="feature">Yoga Center</div>
+                        <div class="feature">Adventure Sports</div>
+                    </div>
+                    <div class="resort-price">
+                        <div>
+                            <div class="price-original">₹18,000</div>
+                            <div class="price-discount">₹1</div>
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resort 4 -->
+            <div class="resort-card">
+                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=250&q=80" alt="Desert Oasis Resort" class="resort-image">
+                <div class="resort-content">
+                    <div class="resort-header">
+                        <h3 class="resort-name">Desert Oasis Luxury Resort</h3>
+                        <div class="rating">4.6 ★</div>
+                    </div>
+                    <div class="resort-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Jaisalmer, India</span>
+                    </div>
+                    <div class="resort-features">
+                        <div class="feature">Desert Safari</div>
+                        <div class="feature">Cultural Shows</div>
+                        <div class="feature">Traditional Architecture</div>
+                        <div class="feature">Star Gazing</div>
+                    </div>
+                    <div class="resort-price">
+                        <div>
+                            <div class="price-original">₹14,200</div>
+                            <div class="price-discount">₹1</div>
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resort 5 -->
+            <div class="resort-card">
+                <img src="https://images.unsplash.com/photo-1561501900-3701fa6a0864?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=250&q=80" alt="Tropical Paradise" class="resort-image">
+                <div class="resort-content">
+                    <div class="resort-header">
+                        <h3 class="resort-name">Tropical Paradise Island Resort</h3>
+                        <div class="rating">4.9 ★</div>
+                    </div>
+                    <div class="resort-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Andaman, India</span>
+                    </div>
+                    <div class="resort-features">
+                        <div class="feature">Overwater Villas</div>
+                        <div class="feature">Snorkeling</div>
+                        <div class="feature">Coral Reef</div>
+                        <div class="feature">Island Hopping</div>
+                    </div>
+                    <div class="resort-price">
+                        <div>
+                            <div class="price-original">₹22,000</div>
+                            <div class="price-discount">₹1</div>
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resort 6 -->
+            <div class="resort-card">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=250&q=80" alt="Royal Heritage Resort" class="resort-image">
+                <div class="resort-content">
+                    <div class="resort-header">
+                        <h3 class="resort-name">Royal Heritage Palace Resort</h3>
+                        <div class="rating">4.8 ★</div>
+                    </div>
+                    <div class="resort-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Udaipur, India</span>
+                    </div>
+                    <div class="resort-features">
+                        <div class="feature">Lake View</div>
+                        <div class="feature">Heritage Architecture</div>
+                        <div class="feature">Royal Treatment</div>
+                        <div class="feature">Cultural Tours</div>
+                    </div>
+                    <div class="resort-price">
+                        <div>
+                            <div class="price-original">₹20,500</div>
+                            <div class="price-discount">₹1</div>
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Gateway Section -->
+    <section class="payment">
+        <div class="section-title">
+            <h2>Secure Payment Gateway</h2>
+            <p>Complete your booking with our secure payment options</p>
+        </div>
+        
+        <div class="deal-highlight">
+            <h3>Special ₹1 Deal Available!</h3>
+            <p>This exclusive offer is only available through card payments</p>
+        </div>
+        
+        <div class="payment-container">
+            <div class="payment-info">
+                <h2>Payment Options</h2>
+                <p>All transactions are protected with bank-grade security. We support all major credit/debit cards for your convenience.</p>
+                <div class="payment-methods">
+                    <div class="payment-method active">
+                        <i class="fab fa-cc-visa fa-2x"></i>
+                        <span>Credit Card</span>
+                    </div>
+                    <div class="payment-method">
+                        <i class="fab fa-cc-mastercard fa-2x"></i>
+                        <span>Debit Card</span>
+                    </div>
+                    <div class="payment-method">
+                        <i class="fab fa-cc-amex fa-2x"></i>
+                        <span>American Express</span>
+                    </div>
+                    <div class="payment-method">
+                        <i class="fab fa-cc-discover fa-2x"></i>
+                        <span>Discover</span>
+                    </div>
+                </div>
+            </div>
+            <div class="secure-payment">
+                <h3>Complete Your Booking</h3>
+                <form class="payment-form">
+                    <div class="form-group-full">
+                        <input type="text" class="form-control" placeholder="Cardholder Name">
+                    </div>
+                    <div class="form-group-full">
+                        <input type="text" class="form-control" placeholder="Card Number">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="CVV">
+                        </div>
+                    </div>
+                    <div class="form-group-full">
+                        <input type="email" class="form-control" placeholder="Email Address">
+                    </div>
+                    <div class="form-group-full">
+                        <input type="tel" class="form-control" placeholder="Phone Number">
+                    </div>
+                    <button type="button" class="pay-btn">
+                        <i class="fas fa-lock"></i> Pay Just ₹1
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Dream Stay</h3>
+                <p>Experience luxury resorts at just ₹1. Making dream vacations affordable for everyone.</p>
+                <p>Book now and create unforgettable memories!</p>
+            </div>
+            <div class="footer-column">
+                <h3>Resorts</h3>
+                <ul>
+                    <li><a href="#">Beach Resorts</a></li>
+                    <li><a href="#">Mountain Resorts</a></li>
+                    <li><a href="#">Desert Resorts</a></li>
+                    <li><a href="#">Heritage Resorts</a></li>
+                    <li><a href="#">Island Resorts</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Testimonials</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Cancellation Policy</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 Dream Stay. All rights reserved. | Book luxury resorts at just ₹1
+        </div>
+    </footer>
+
+    <script>
+        // Payment method selection
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function() {
+                document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Book now button functionality
+        document.querySelectorAll('.book-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const resortName = this.closest('.resort-card').querySelector('.resort-name').textContent;
+                alert(`Booking confirmed for ${resortName} at just ₹1! Please complete payment through our secure gateway.`);
+                // Scroll to payment section
+                document.querySelector('.payment').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Payment button functionality
+        document.querySelector('.pay-btn').addEventListener('click', function() {
+            alert('Payment processed successfully! Your booking is confirmed for just ₹1. Enjoy your dream stay!');
+        });
+    </script>
+</body>
+</html>
